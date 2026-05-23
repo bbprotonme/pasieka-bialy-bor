@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{{metaTitle}}</title>
+  <meta name="description" content="{{metaDesc}}"/>
+  <meta name="robots" content="index, follow"/>
+  <meta property="og:title" content="{{metaTitle}}"/>
+  <meta property="og:description" content="{{metaDesc}}"/>
+  <meta property="og:type" content="website"/>
+  <meta name="theme-color" content="#C68B37"/>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+
+  <!-- Tailwind (zbudowany przez build.js + tailwindcss CLI) -->
+  <link rel="stylesheet" href="/css/style.css"/>
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+
+  <style>
+    /* Fallback gdyby CSS nie załadował */
+    body { font-family: 'Inter', sans-serif; background: #F8F1E4; color: #4A3B2A; }
+    /* Hero gradient overlay */
+    .hero-overlay { background: linear-gradient(to bottom, rgba(74,59,42,0.35) 0%, rgba(74,59,42,0.55) 100%); }
+    /* Smooth scroll offset dla nav */
+    [id] { scroll-margin-top: 5rem; }
+  </style>
+</head>
+<body class="bg-cream text-wood">
+
+  <!-- ===== NAV ===== -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-cream/95 backdrop-blur-sm border-b border-amber-main/20">
+    <nav class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="/" class="font-serif text-xl text-amber-dark tracking-wide hover:text-amber-main transition-colors">
+        {{brandName}}
+      </a>
+      <!-- Desktop menu -->
+      <ul class="hidden md:flex gap-8">
+        <li><a href="#produkty" class="nav-link">Produkty</a></li>
+        <li><a href="#o-nas" class="nav-link">O nas</a></li>
+        <li><a href="#gdzie-kupic" class="nav-link">Gdzie kupić</a></li>
+        <li><a href="#kontakt" class="nav-link">Kontakt</a></li>
+      </ul>
+      <!-- Mobile burger -->
+      <button id="menuToggle" aria-label="Menu" class="md:hidden flex flex-col gap-1.5 p-2">
+        <span class="w-6 h-0.5 bg-wood block transition-all" id="bar1"></span>
+        <span class="w-6 h-0.5 bg-wood block transition-all" id="bar2"></span>
+        <span class="w-6 h-0.5 bg-wood block transition-all" id="bar3"></span>
+      </button>
+    </nav>
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-cream border-t border-amber-main/20 px-6 py-4">
+      <ul class="flex flex-col gap-4">
+        <li><a href="#produkty" class="nav-link text-base" onclick="closeMobileMenu()">Produkty</a></li>
+        <li><a href="#o-nas" class="nav-link text-base" onclick="closeMobileMenu()">O nas</a></li>
+        <li><a href="#gdzie-kupic" class="nav-link text-base" onclick="closeMobileMenu()">Gdzie kupić</a></li>
+        <li><a href="#kontakt" class="nav-link text-base" onclick="closeMobileMenu()">Kontakt</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== HERO ===== -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+      <div class="absolute inset-0 bg-amber-dark/10">
+        <img
+          src="/img/hero-pasieka.jpg"
+          alt="Pasieka wśród natury"
+          class="w-full h-full object-cover"
+          onerror="this.parentElement.style.background='linear-gradient(135deg,#C68B37,#7A4E1D)'"
+        />
+        <div class="hero-overlay absolute inset-0"></div>
+      </div>
+      <div class="relative z-10 text-center text-white px-6 max-w-3xl mx-auto">
+        <p class="text-amber-light/90 text-sm uppercase tracking-[0.25em] font-sans mb-6">
+          Rodzinna pasieka · Bory Tucholskie
+        </p>
+        <h1 class="font-serif text-hero text-white mb-6 text-balance leading-tight drop-shadow-lg">
+          Miód, który pachnie lasem
+        </h1>
+        <p class="text-white/85 text-body-lg mb-10 max-w-xl mx-auto leading-relaxed">
+          Naturalne miody odmianowe i produkty pszczele
+          prosto z własnej pasieki. Bez pośredników.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="#produkty" class="btn-primary">Zobacz produkty</a>
+          <a href="#gdzie-kupic" class="btn-outline border-white/70 text-white hover:bg-white hover:text-amber-dark">Gdzie kupić</a>
+        </div>
+      </div>
+      <!-- Scroll indicator -->
+      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/60 animate-bounce">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 5v14M5 12l7 7 7-7"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ===== O NAS ===== -->
+    <section id="o-nas" class="py-24 px-6 bg-white">
+      <div class="max-w-5xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-16 items-center">
+          <div>
+            <p class="section-subtitle">O nas</p>
+            <h2 class="section-title">Pasieka od pokoleń,<br/>miód z sercem</h2>
+            <div class="divider ml-0"></div>
+            <div class="text-wood/85 text-body-lg space-y-5 leading-relaxed">
+              <p>
+                Nasza pasieka leży na skraju borów, z dala od miejskiego hałasu i intensywnego rolnictwa.
+                Pszczoły mają tu wszystko, czego potrzebują — starodrzew lipowy, dzikie łąki, pola gryki
+                i świerkowe bory. Nie musieliśmy niczego im ułatwiać. Natura zrobiła to za nas.
+              </p>
+              <p>
+                Prowadzenie pasieki to dla nas nie hobby i nie biznes — to sposób na życie, który przeszedł
+                przez pokolenia. Każdy ul zna się po imieniu, każdy sezon jest inny, każdy słoik miodu
+                nosi w sobie historię jednego roku.
+              </p>
+              <p>
+                Nie używamy żadnych sztucznych dodatków, nie podgrzewamy miodu powyżej temperatury ula,
+                nie dosładzamy. Miód, który dostajecie, jest dokładnie taki, jaki wypracowały pszczoły.
+              </p>
+            </div>
+            <div class="mt-8 grid grid-cols-3 gap-6 border-t border-amber-main/20 pt-8">
+              <div class="text-center">
+                <span class="font-serif text-3xl text-amber-main">25+</span>
+                <p class="text-sm text-moss mt-1 font-sans">lat pasieki</p>
+              </div>
+              <div class="text-center">
+                <span class="font-serif text-3xl text-amber-main">40+</span>
+                <p class="text-sm text-moss mt-1 font-sans">uli</p>
+              </div>
+              <div class="text-center">
+                <span class="font-serif text-3xl text-amber-main">10</span>
+                <p class="text-sm text-moss mt-1 font-sans">produktów</p>
+              </div>
+            </div>
+          </div>
+          <div class="relative">
+            <div class="aspect-[4/5] overflow-hidden">
+              <img
+                src="/img/pasieka-portret.jpg"
+                alt="Właściciele pasieki przy ulach"
+                class="w-full h-full object-cover"
+                loading="lazy"
+                onerror="this.parentElement.style.background='#E8A02E20'"
+              />
+            </div>
+            <!-- Dekoracyjne kafelki -->
+            <div class="absolute -bottom-4 -left-4 w-24 h-24 bg-amber-gold/30 -z-10"></div>
+            <div class="absolute -top-4 -right-4 w-16 h-16 bg-moss/20 -z-10"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PRODUKTY ===== -->
+    <section id="produkty" class="py-24 px-6 bg-cream">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16">
+          <p class="section-subtitle">Asortyment</p>
+          <h2 class="section-title">Nasze produkty</h2>
+          <div class="divider"></div>
+          <p class="text-wood/75 text-body-lg max-w-xl mx-auto">
+            Każdy produkt — z własnych uli, bez pośredników.
+            Wszystko co wymieniamy poniżej, możecie kupić bezpośrednio u nas lub w naszym sklepie partnerskim.
+          </p>
+        </div>
+
+        <!-- Filtry kategorii -->
+        <div class="flex flex-wrap gap-3 justify-center mb-12" id="categoryFilters">
+          <button data-cat="all"
+            class="filter-btn active-filter px-5 py-2 text-sm font-sans border border-amber-main text-amber-main hover:bg-amber-main hover:text-white transition-colors">
+            Wszystkie
+          </button>
+          <button data-cat="miody-odmianowe"
+            class="filter-btn px-5 py-2 text-sm font-sans border border-wood/30 text-wood hover:border-amber-main hover:text-amber-main transition-colors">
+            Miody odmianowe
+          </button>
+          <button data-cat="produkty-ulowe"
+            class="filter-btn px-5 py-2 text-sm font-sans border border-wood/30 text-wood hover:border-amber-main hover:text-amber-main transition-colors">
+            Produkty ulowe
+          </button>
+          <button data-cat="produkty-woskowe"
+            class="filter-btn px-5 py-2 text-sm font-sans border border-wood/30 text-wood hover:border-amber-main hover:text-amber-main transition-colors">
+            Wyroby woskowe
+          </button>
+        </div>
+
+        <!-- Siatka produktów -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="productGrid">
+          {{productCards}}
+        </div>
+
+        <p class="text-center mt-12 text-moss text-sm font-sans">
+          Dostępność produktów może się zmieniać sezonowo. Napisz lub zadzwoń, żeby potwierdzić stan.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== GDZIE KUPIĆ ===== -->
+    <section id="gdzie-kupic" class="py-24 px-6 bg-white">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-16">
+          <p class="section-subtitle">Sprzedaż</p>
+          <h2 class="section-title">Gdzie kupić</h2>
+          <div class="divider"></div>
+          <p class="text-wood/75 text-body-lg max-w-xl mx-auto">
+            Sprzedajemy wyłącznie stacjonarnie — bezpośrednio z pasieki lub przez nasz sklep partnerski.
+            Nie prowadzimy sprzedaży online ani wysyłkowej.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-10 mb-16">
+          <!-- Pasieka -->
+          <div class="bg-cream p-8 border-l-4 border-amber-main">
+            <div class="flex items-start gap-4 mb-6">
+              <span class="text-3xl">🏡</span>
+              <div>
+                <h3 class="font-serif text-xl text-amber-dark">Bezpośrednio w pasiece</h3>
+                <p class="text-moss text-sm mt-1">Najlepsza cena, pełny asortyment</p>
+              </div>
+            </div>
+            <dl class="space-y-3 text-sm font-sans">
+              <div>
+                <dt class="text-moss uppercase tracking-wide text-xs mb-1">Adres</dt>
+                <dd class="text-wood">{{address}}</dd>
+              </div>
+              <div>
+                <dt class="text-moss uppercase tracking-wide text-xs mb-1">Telefon</dt>
+                <dd class="text-wood"><a href="tel:{{phone}}" class="hover:text-amber-main transition-colors">{{phone}}</a></dd>
+              </div>
+              <div>
+                <dt class="text-moss uppercase tracking-wide text-xs mb-1">Godziny</dt>
+                <dd class="text-wood">[DO UZUPEŁNIENIA]</dd>
+              </div>
+            </dl>
+            <p class="mt-5 text-xs text-moss italic">Zalecany kontakt telefoniczny przed wizytą.</p>
+          </div>
+
+          <!-- Sklep partnerski -->
+          <div class="bg-cream p-8 border-l-4 border-moss">
+            <div class="flex items-start gap-4 mb-6">
+              <span class="text-3xl">🌿</span>
+              <div>
+                <h3 class="font-serif text-xl text-amber-dark">{{partnerName}}</h3>
+                <p class="text-moss text-sm mt-1">Sklep ze zdrową żywnością — partner</p>
+              </div>
+            </div>
+            <dl class="space-y-3 text-sm font-sans">
+              <div>
+                <dt class="text-moss uppercase tracking-wide text-xs mb-1">Adres</dt>
+                <dd class="text-wood">{{partnerAddr}}</dd>
+              </div>
+              <div>
+                <dt class="text-moss uppercase tracking-wide text-xs mb-1">Godziny</dt>
+                <dd class="text-wood">[DO UZUPEŁNIENIA]</dd>
+              </div>
+            </dl>
+            <p class="mt-5 text-xs text-moss">Wybrane produkty dostępne na stałe. Pełny asortyment — bezpośrednio w pasiece.</p>
+          </div>
+        </div>
+
+        <!-- Mapa -->
+        <div id="map" class="w-full h-80 md:h-96 border border-amber-main/20" aria-label="Mapa lokalizacji pasieki i sklepu"></div>
+      </div>
+    </section>
+
+    <!-- ===== DLACZEGO MY ===== -->
+    <section class="py-20 px-6 bg-amber-dark text-cream">
+      <div class="max-w-4xl mx-auto text-center">
+        <h2 class="font-serif text-title text-amber-gold mb-4">Dlaczego warto?</h2>
+        <div class="divider bg-amber-gold"></div>
+        <div class="grid md:grid-cols-3 gap-10 mt-12 text-left">
+          <div>
+            <div class="text-amber-gold text-3xl mb-4">🍯</div>
+            <h3 class="font-serif text-lg text-amber-light mb-3">100% naturalne</h3>
+            <p class="text-cream/80 text-sm leading-relaxed">
+              Żadnych dodatków, żadnego dogrzewania, żadnego dosładzania. Miód wychodzi z ula i trafia do słoika. Tyle.
+            </p>
+          </div>
+          <div>
+            <div class="text-amber-gold text-3xl mb-4">🌲</div>
+            <h3 class="font-serif text-lg text-amber-light mb-3">Znane pochodzenie</h3>
+            <p class="text-cream/80 text-sm leading-relaxed">
+              Wiemy z których uli pochodzi każda partia. Możecie nas o to zapytać — powiemy wam wszystko o każdym słoiku.
+            </p>
+          </div>
+          <div>
+            <div class="text-amber-gold text-3xl mb-4">🤝</div>
+            <h3 class="font-serif text-lg text-amber-light mb-3">Bezpośrednio od nas</h3>
+            <p class="text-cream/80 text-sm leading-relaxed">
+              Kupujecie od tych, którzy to zrobili. Bez pośredników, bez markupu dystrybucji, bez anonimowych hurtowni.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== KONTAKT ===== -->
+    <section id="kontakt" class="py-24 px-6 bg-cream">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-16">
+          <p class="section-subtitle">Kontakt</p>
+          <h2 class="section-title">Napisz lub zadzwoń</h2>
+          <div class="divider"></div>
+          <p class="text-wood/75 text-body-lg max-w-md mx-auto">
+            Odpiszemy tak szybko jak to możliwe — zwykle tego samego dnia.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-5 gap-12">
+          <!-- Dane kontaktowe -->
+          <div class="md:col-span-2 space-y-8">
+            <div>
+              <p class="text-moss text-xs uppercase tracking-widest font-sans mb-2">Telefon</p>
+              <a href="tel:{{phone}}" class="font-serif text-xl text-amber-dark hover:text-amber-main transition-colors">
+                {{phone}}
+              </a>
+            </div>
+            <div>
+              <p class="text-moss text-xs uppercase tracking-widest font-sans mb-2">Email</p>
+              <a href="mailto:{{email}}" class="font-serif text-xl text-amber-dark hover:text-amber-main transition-colors break-all">
+                {{email}}
+              </a>
+            </div>
+            <div>
+              <p class="text-moss text-xs uppercase tracking-widest font-sans mb-2">Adres</p>
+              <address class="font-serif text-lg text-amber-dark not-italic leading-snug">
+                {{address}}
+              </address>
+            </div>
+          </div>
+
+          <!-- Formularz -->
+          <div class="md:col-span-3">
+            <form
+              name="kontakt"
+              method="POST"
+              data-netlify="true"
+              netlify-honeypot="bot-field"
+              class="space-y-5"
+            >
+              <input type="hidden" name="form-name" value="kontakt"/>
+              <p class="hidden">
+                <label>Nie wypełniać: <input name="bot-field"/></label>
+              </p>
+              <div>
+                <label for="name" class="block text-xs uppercase tracking-widest text-moss font-sans mb-2">Imię i nazwisko</label>
+                <input
+                  id="name" name="name" type="text" required
+                  class="w-full border border-amber-main/40 bg-white px-4 py-3 text-wood placeholder-wood/40
+                         focus:outline-none focus:border-amber-main transition-colors text-sm font-sans"
+                  placeholder="Jan Kowalski"
+                />
+              </div>
+              <div>
+                <label for="email" class="block text-xs uppercase tracking-widest text-moss font-sans mb-2">Email</label>
+                <input
+                  id="email" name="email" type="email" required
+                  class="w-full border border-amber-main/40 bg-white px-4 py-3 text-wood placeholder-wood/40
+                         focus:outline-none focus:border-amber-main transition-colors text-sm font-sans"
+                  placeholder="jan@przyklad.pl"
+                />
+              </div>
+              <div>
+                <label for="message" class="block text-xs uppercase tracking-widest text-moss font-sans mb-2">Wiadomość</label>
+                <textarea
+                  id="message" name="message" required rows="5"
+                  class="w-full border border-amber-main/40 bg-white px-4 py-3 text-wood placeholder-wood/40
+                         focus:outline-none focus:border-amber-main transition-colors text-sm font-sans resize-none"
+                  placeholder="Czym mogę pomóc?"
+                ></textarea>
+              </div>
+              <button type="submit" class="btn-primary w-full text-center">
+                Wyślij wiadomość
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="bg-wood text-cream/70 py-10 px-6">
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6 text-sm font-sans">
+      <p class="font-serif text-cream text-lg">{{brandName}}</p>
+      <nav class="flex flex-wrap gap-6">
+        <a href="#produkty" class="hover:text-cream transition-colors">Produkty</a>
+        <a href="#gdzie-kupic" class="hover:text-cream transition-colors">Gdzie kupić</a>
+        <a href="#kontakt" class="hover:text-cream transition-colors">Kontakt</a>
+        <a href="/polityka-prywatnosci/" class="hover:text-cream transition-colors">Polityka prywatności</a>
+      </nav>
+      <p class="text-cream/40 text-xs">&copy; {{year}} {{brandName}}</p>
+    </div>
+  </footer>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV/XN/WPcU=" crossorigin=""></script>
+
+  <script>
+    // ---- Config (wypełniane przez build.js) ----
+    const SITE = {
+      mapLat:     {{mapLat}},
+      mapLng:     {{mapLng}},
+      partnerLat: {{partnerLat}},
+      partnerLng: {{partnerLng}},
+      address:    '{{address}}',
+      partnerName:'{{partnerName}}',
+      partnerAddr:'{{partnerAddr}}',
+    };
+
+    // ---- Mobile menu ----
+    const toggle = document.getElementById('menuToggle');
+    const menu   = document.getElementById('mobileMenu');
+    toggle.addEventListener('click', () => {
+      menu.classList.toggle('hidden');
+    });
+    function closeMobileMenu() {
+      menu.classList.add('hidden');
+    }
+
+    // ---- Product filter ----
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const cat = btn.dataset.cat;
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('active-filter', 'bg-amber-main', 'text-white');
+        });
+        btn.classList.add('active-filter', 'bg-amber-main', 'text-white');
+        document.querySelectorAll('#productGrid > a').forEach(card => {
+          if (cat === 'all') {
+            card.style.display = '';
+          } else {
+            const cardCat = card.querySelector('p')?.textContent?.trim();
+            const match = {
+              'miody-odmianowe': 'Miody odmianowe',
+              'produkty-ulowe':  'Produkty ulowe',
+              'produkty-woskowe':'Wyroby woskowe',
+            }[cat];
+            card.style.display = cardCat === match ? '' : 'none';
+          }
+        });
+      });
+    });
+
+    // ---- Mapa ----
+    document.addEventListener('DOMContentLoaded', () => {
+      const map = L.map('map', { zoomControl: true }).setView([SITE.mapLat, SITE.mapLng], 13);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+        maxZoom: 19,
+      }).addTo(map);
+
+      const honeycombIcon = L.divIcon({
+        html: '<div style="font-size:28px;line-height:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.3))">🍯</div>',
+        iconSize: [32, 32],
+        iconAnchor: [16, 32],
+        popupAnchor: [0, -34],
+        className: '',
+      });
+      const shopIcon = L.divIcon({
+        html: '<div style="font-size:28px;line-height:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.3))">🌿</div>',
+        iconSize: [32, 32],
+        iconAnchor: [16, 32],
+        popupAnchor: [0, -34],
+        className: '',
+      });
+
+      L.marker([SITE.mapLat, SITE.mapLng], { icon: honeycombIcon })
+        .addTo(map)
+        .bindPopup(`
+          <div style="font-family:Inter,sans-serif;padding:4px">
+            <strong style="color:#7A4E1D;font-size:14px">Pasieka</strong><br/>
+            <span style="font-size:12px;color:#4A3B2A">${SITE.address}</span>
+          </div>
+        `);
+
+      L.marker([SITE.partnerLat, SITE.partnerLng], { icon: shopIcon })
+        .addTo(map)
+        .bindPopup(`
+          <div style="font-family:Inter,sans-serif;padding:4px">
+            <strong style="color:#6B7A4E;font-size:14px">${SITE.partnerName}</strong><br/>
+            <span style="font-size:12px;color:#4A3B2A">${SITE.partnerAddr}</span>
+          </div>
+        `);
+    });
+  </script>
+
+</body>
+</html>

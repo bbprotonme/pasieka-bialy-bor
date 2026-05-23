@@ -1,0 +1,14 @@
+{
+  "slug": "miod-spadziowy",
+  "name": "Miód spadziowy",
+  "category": "miody-odmianowe",
+  "price": "45 zł / 500 g",
+  "available": true,
+  "featured": true,
+  "image": "/img/products/miod-spadziowy.jpg",
+  "short": "Leśny rarytas z borów świerkowych. Ciemny, żywiczny, z nutą balsamiczną. Rzadki — produkowany tylko w szczególne lata.",
+  "description": "Miód spadziowy to wyjątkowy dar lasu — pszczoły zbierają go nie z kwiatów, lecz ze spadzi, czyli wydzielin mszyc żerujących na świerkach i sosnach rosnących w okolicznych borach. Dlatego nosi pełen leśnych aromatów charakter: ciemnozielony odcień, żywiczny zapach, lekko balsamiczny posmak.\n\nNie produkujemy go co roku — jego zbiór zależy od sprzyjających warunków przyrodniczych. Kiedy trafia do sprzedaży, szybko znika. Zawiera wyjątkowo dużo minerałów, enzymów i substancji antybakteryjnych. Dla wielbicieli natury i szukających nieoczywistych smaków.",
+  "properties": ["Rzadki — zbiory co kilka lat", "Bogaty w minerały", "Leśny aromat"],
+  "origin": "Bory Tucholskie — lasy świerkowe",
+  "harvest_year": 2024
+}

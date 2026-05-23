@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-cream font-sans text-wood antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-serif text-amber-dark;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-block bg-amber-main text-white font-sans font-medium px-8 py-3 rounded-none
+           hover:bg-amber-dark transition-colors duration-200 tracking-wide text-sm uppercase;
+  }
+  .btn-outline {
+    @apply inline-block border border-amber-main text-amber-main font-sans font-medium px-8 py-3 rounded-none
+           hover:bg-amber-main hover:text-white transition-colors duration-200 tracking-wide text-sm uppercase;
+  }
+  .section-title {
+    @apply font-serif text-title text-amber-dark mb-2;
+  }
+  .section-subtitle {
+    @apply text-moss text-sm uppercase tracking-widest mb-4 font-sans font-medium;
+  }
+  .product-card {
+    @apply bg-white border border-amber-light/40 overflow-hidden cursor-pointer
+           hover:shadow-lg transition-all duration-300;
+  }
+  .nav-link {
+    @apply text-wood hover:text-amber-main transition-colors duration-200 font-sans text-sm tracking-wide;
+  }
+  .divider {
+    @apply w-16 h-0.5 bg-amber-gold mx-auto my-6;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .min-h-screen-safe {
+    min-height: 100svh;
+  }
+}
+
+/* Leaflet overrides */
+.leaflet-popup-content-wrapper {
+  border-radius: 0 !important;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+.leaflet-popup-tip-container {
+  display: none;
+}

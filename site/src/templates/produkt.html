@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{{metaTitle}}</title>
+  <meta name="description" content="{{metaDesc}}"/>
+  <meta name="robots" content="index, follow"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/css/style.css"/>
+  <style>
+    body { font-family: 'Inter', sans-serif; background: #F8F1E4; color: #4A3B2A; }
+    [id] { scroll-margin-top: 5rem; }
+  </style>
+</head>
+<body class="bg-cream text-wood">
+
+  <!-- NAV -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-cream/95 backdrop-blur-sm border-b border-amber-main/20">
+    <nav class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="/" class="font-serif text-xl text-amber-dark tracking-wide hover:text-amber-main transition-colors">
+        {{brandName}}
+      </a>
+      <ul class="hidden md:flex gap-8">
+        <li><a href="/#produkty" class="nav-link">Produkty</a></li>
+        <li><a href="/#o-nas" class="nav-link">O nas</a></li>
+        <li><a href="/#gdzie-kupic" class="nav-link">Gdzie kupić</a></li>
+        <li><a href="/#kontakt" class="nav-link">Kontakt</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="pt-16">
+    <!-- Breadcrumb -->
+    <div class="bg-white border-b border-amber-main/10 px-6 py-3">
+      <div class="max-w-5xl mx-auto text-sm font-sans text-moss">
+        <a href="/" class="hover:text-amber-main transition-colors">Strona główna</a>
+        <span class="mx-2 text-wood/30">/</span>
+        <a href="/#produkty" class="hover:text-amber-main transition-colors">Produkty</a>
+        <span class="mx-2 text-wood/30">/</span>
+        <span class="text-wood">{{productName}}</span>
+      </div>
+    </div>
+
+    <!-- Produkt -->
+    <article class="max-w-5xl mx-auto px-6 py-16">
+      <div class="grid md:grid-cols-2 gap-16 items-start">
+
+        <!-- Zdjęcie -->
+        <div class="relative">
+          <div class="aspect-square overflow-hidden bg-white border border-amber-main/20">
+            <img
+              src="{{productImage}}"
+              alt="{{productName}}"
+              class="w-full h-full object-cover"
+              onerror="this.parentElement.style.background='#E8A02E15'"
+            />
+          </div>
+          <div class="absolute -bottom-3 -right-3 w-20 h-20 bg-amber-gold/20 -z-10"></div>
+        </div>
+
+        <!-- Treść -->
+        <div>
+          <p class="section-subtitle">{{productCategory}}</p>
+          <h1 class="font-serif text-title text-amber-dark mb-2 leading-tight">{{productName}}</h1>
+          <div class="divider ml-0"></div>
+
+          <p class="text-body-lg text-wood/85 mb-8 leading-relaxed">{{productShort}}</p>
+
+          <!-- Cena + dostępność -->
+          <div class="flex items-center gap-6 mb-8 pb-8 border-b border-amber-main/20">
+            <span class="font-serif text-3xl text-amber-main">{{productPrice}}</span>
+            <span class="px-3 py-1 border text-sm font-sans {{#available}}border-moss text-moss{{/available}}">
+              {{availableBadge}}
+            </span>
+          </div>
+
+          <!-- Właściwości -->
+          <div class="mb-8">
+            <p class="text-xs uppercase tracking-widest text-moss font-sans mb-4">Właściwości</p>
+            <ul class="space-y-2">
+              {{productProps}}
+            </ul>
+          </div>
+
+          <!-- Pochodzenie -->
+          <div class="mb-8 text-sm font-sans text-wood/70">
+            <span class="text-moss uppercase tracking-wide text-xs">Pochodzenie:</span>
+            <span class="ml-2">{{productOrigin}} &middot; Zbiory {{productYear}}</span>
+          </div>
+
+          <!-- CTA -->
+          <div class="bg-cream border border-amber-main/30 p-6">
+            <p class="text-sm text-wood/80 mb-4 font-sans">
+              Produktu nie można zamówić online. Kupujesz bezpośrednio w pasiece lub w sklepie partnerskim.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-3">
+              <a href="/#gdzie-kupic" class="btn-primary text-center">Gdzie kupić</a>
+              <a href="/#kontakt" class="btn-outline text-center">Napisz do nas</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Opis -->
+      <div class="mt-16 pt-16 border-t border-amber-main/20">
+        <h2 class="font-serif text-2xl text-amber-dark mb-8">O produkcie</h2>
+        <div class="prose max-w-none text-wood/85 text-body-lg leading-relaxed font-sans">
+          {{productDesc}}
+        </div>
+      </div>
+
+      <!-- Powrót -->
+      <div class="mt-16 text-center">
+        <a href="/#produkty" class="btn-outline">← Wróć do wszystkich produktów</a>
+      </div>
+    </article>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-wood text-cream/70 py-10 px-6 mt-10">
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6 text-sm font-sans">
+      <p class="font-serif text-cream text-lg">{{brandName}}</p>
+      <p class="text-cream/40 text-xs">&copy; {{year}} {{brandName}}</p>
+    </div>
+  </footer>
+
+</body>
+</html>

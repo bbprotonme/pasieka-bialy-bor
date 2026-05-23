@@ -1,0 +1,24 @@
+{
+  "mode": "autonomous",
+  "language": "pl",
+  "tech_stack": {
+    "framework": "auto",
+    "styling": "auto",
+    "hosting": "auto"
+  },
+  "stitch": {
+    "batch_size": 3,
+    "timeout_seconds": 120,
+    "retries": 3
+  },
+  "deploy": {
+    "test_hosting": "netlify",
+    "auto_github": true,
+    "github_visibility": "public"
+  },
+  "qa": {
+    "lighthouse_performance": 70,
+    "lighthouse_accessibility": 85,
+    "lighthouse_seo": 80
+  }
+}

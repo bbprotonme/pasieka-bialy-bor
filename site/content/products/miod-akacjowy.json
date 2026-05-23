@@ -1,0 +1,14 @@
+{
+  "slug": "miod-akacjowy",
+  "name": "Miód akacjowy",
+  "category": "miody-odmianowe",
+  "price": "42 zł / 500 g",
+  "available": true,
+  "featured": false,
+  "image": "/img/products/miod-akacjowy.jpg",
+  "short": "Jasny, przejrzysty, o delikatnym smaku i długiej trwałości w płynnej formie. Ulubieniec tych, którzy miód lubią łagodny.",
+  "description": "Miód akacjowy to jeden z najbardziej szlachetnych miodów — jasny jak słomka, prawie przezroczysty, o subtelnym, delikatnym smaku z waniliową nutą. Pozyskujemy go w maju, podczas krótkiego, ale intensywnego kwitnienia robinii akacjowej. To wymagający zbiór — sezon trwa zaledwie dwa tygodnie.\n\nWyjątkowa cecha miodu akacjowego to jego płynność: dzięki dużej zawartości fruktozy krystalizuje się bardzo powoli, zachowując płynną postać przez rok lub dłużej. Idealny do kawy, deserów, lodów i wszędzie tam, gdzie zależy nam na subtelnym, nienachalnym smaku miodu.",
+  "properties": ["Długo płynny", "Delikatny smak", "Niska zawartość sacharozy"],
+  "origin": "Bory Tucholskie",
+  "harvest_year": 2025
+}

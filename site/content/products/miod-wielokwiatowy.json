@@ -1,0 +1,14 @@
+{
+  "slug": "miod-wielokwiatowy",
+  "name": "Miód wielokwiatowy",
+  "category": "miody-odmianowe",
+  "price": "28 zł / 500 g",
+  "available": true,
+  "featured": true,
+  "image": "/img/products/miod-wielokwiatowy.jpg",
+  "short": "Letni bukiet setek kwiatów zamknięty w słoiku. Złocisty, delikatnie kremowy po krystalizacji, z subtelną owocową nutą.",
+  "description": "Nasz miód wielokwiatowy to esencja całego sezonu pszczelarskiego — od pierwszych wiosennych kwitów aż po jesienne łąki. Pszczoły zbierają nektar z dziesiątek gatunków roślin: koniczyny, lipy, malin, wrzosu, mniszka lekarskiego i wielu innych dzikich kwiatów rosnących w promieniu kilku kilometrów od pasieki.\n\nEfektem jest miód o złocistej, ciepłej barwie i bogatym aromacie, który co roku jest odrobinę inny — jak słoneczny sezon, który go stworzył. Po kilku tygodniach krystalizuje się do kremowej, łatwej do rozsmarowania konsystencji. Doskonały na chleb, do herbaty i jako naturalny słodzik.",
+  "properties": ["Naturalny", "Bez konserwantów", "Własna pasieka"],
+  "origin": "Bory Tucholskie",
+  "harvest_year": 2025
+}

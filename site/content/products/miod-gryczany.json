@@ -1,0 +1,14 @@
+{
+  "slug": "miod-gryczany",
+  "name": "Miód gryczany",
+  "category": "miody-odmianowe",
+  "price": "35 zł / 500 g",
+  "available": true,
+  "featured": false,
+  "image": "/img/products/miod-gryczany.jpg",
+  "short": "Ciemny, wyrazisty, o charakterystycznym mocnym smaku. Bogaty w żelazo i polifenole. Dla koneserów, którzy szukają czegoś wyjątkowego.",
+  "description": "Miód gryczany to miód niepokorny — ciemnobrązowy, o intensywnym, nieco korzennym aromacie i wyrazistym smaku, który nie każdemu od razu odpowiada, ale kto go polubi, wraca po niego rok po roku. Pozyskujemy go latem z kwitnącej gryki uprawianej przez okolicznych rolników.\n\nBogaty w żelazo, rutynę i antyoksydanty — jeden z najbardziej wartościowych odżywczo miodów. Tradycyjnie polecany przy anemii, problemach z krążeniem i jako wsparcie układu odpornościowego. Rewelacyjny w pieczeniu, do dark chocolate i jako baza dla nalewek.",
+  "properties": ["Bogaty w żelazo", "Wysoka zawartość antyoksydantów", "Wyrazisty smak"],
+  "origin": "Bory Tucholskie",
+  "harvest_year": 2025
+}

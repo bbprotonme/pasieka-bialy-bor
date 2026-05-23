@@ -1,0 +1,14 @@
+{
+  "slug": "pierzga",
+  "name": "Pierzga",
+  "category": "produkty-ulowe",
+  "price": "55 zł / 200 g",
+  "available": true,
+  "featured": false,
+  "image": "/img/products/pierzga.jpg",
+  "short": "Fermentowany pyłek pszczeli — 'pszczeli chleb'. Łatwiej przyswajalny niż pyłek, o intensywnym smaku. Rzadkość na rynku.",
+  "description": "Pierzga to coś, czego nie znajdziecie w zwykłym sklepie. Pszczoły mieszają pyłek z nektarem i śliną, ubijają go w plastrze i zalewają miodem — po kilku tygodniach naturalnej fermentacji powstaje 'pszczeli chleb', bogaty w witaminy i enzymy, których nie ma w surowym pyłku.\n\nDzięki procesowi fermentacji składniki odżywcze pierzgi są wielokrotnie lepiej przyswajalne przez organizm człowieka. Ma kwaskowaty, intensywny, złożony smak — nieco przypominający dojrzały ser. Wyjątkowy produkt, wymagający szczególnej techniki ekstrakcji. Produkujemy go w małych ilościach — kiedy jest, trzeba nie czekać.",
+  "properties": ["Fermentowana", "Wyższe wchłanianie niż pyłek", "Unikalna na rynku"],
+  "origin": "Pasieka — własne plastry",
+  "harvest_year": 2025
+}

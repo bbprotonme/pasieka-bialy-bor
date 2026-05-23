@@ -1,0 +1,14 @@
+{
+  "slug": "pylki-pszczeli",
+  "name": "Pyłek pszczeli",
+  "category": "produkty-ulowe",
+  "price": "32 zł / 200 g",
+  "available": true,
+  "featured": false,
+  "image": "/img/products/pylki-pszczeli.jpg",
+  "short": "Naturalny suplement zbierany przez pszczoły z kwiatów. Bogaty w białko, witaminy i aminokwasy. Zbierany wiosną rano.",
+  "description": "Pyłek pszczeli — zwany też obnóżem pszczelim — to jeden z najcenniejszych produktów ula. Pszczoły zbierają go z kwiatów i przynoszą do ula jako główne źródło białka dla całej rodziny. My oddzielamy go za pomocą pułapki umocowanej na wylocie ula.\n\nNasz pyłek zbieramy wyłącznie wczesną wiosną, kiedy pszczoły są szczególnie aktywne, a różnorodność botaniczna największa. Widoczne są w nim kolorowe ziarenka z różnych roślin — od żółtych przez pomarańczowe po brunatne. Zawiera ponad 250 substancji aktywnych biologicznie: białka, witaminy z grupy B, C i E, flawonoidy i kwasy tłuszczowe. Można go dodawać do jogurtu, owsianki, koktajli.",
+  "properties": ["Wysoka zawartość białka", "250+ substancji aktywnych", "Wiosenny zbiór"],
+  "origin": "Pasieka — własne ule",
+  "harvest_year": 2025
+}

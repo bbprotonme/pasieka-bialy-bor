@@ -1,0 +1,14 @@
+{
+  "slug": "propolis",
+  "name": "Nalewka propolisowa",
+  "category": "produkty-ulowe",
+  "price": "40 zł / 30 ml",
+  "available": true,
+  "featured": false,
+  "image": "/img/products/propolis.jpg",
+  "short": "Naturalny antybiotyk pszczelego ula w stężeniu 30%. Ekstrakcja na spirytusie. Stosowana profilaktycznie i przy infekcjach.",
+  "description": "Propolis, zwany kit pszczelim, to substancja którą pszczoły zbierają z pąków drzew i kory, wzbogacają własną wydzieliną i uszczelniają nią ul — chroniąc całą kolonię przed bakteriami, grzybami i wirusami. Biolodzy nazywają go 'naturalnym antybiotykiem'.\n\nNasza nalewka to ekstrakt propolisu w stężeniu 30%, sporządzona na spirytusie spożywczym według tradycyjnej receptury. Stosowana profilaktycznie przez cały sezon przeziębień — kilka kropel na cukrze lub w łyżeczce miodu. Dostępna w ciemnych buteleczkach z zakraplaczem, chroniących aktywne składniki przed światłem.",
+  "properties": ["Stężenie 30%", "Tradycyjna receptura", "Naturalne właściwości antybakt."],
+  "origin": "Pasieka — własne ule",
+  "harvest_year": 2025
+}

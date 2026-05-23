@@ -1,0 +1,14 @@
+{
+  "slug": "miod-lipowy",
+  "name": "Miód lipowy",
+  "category": "miody-odmianowe",
+  "price": "38 zł / 500 g",
+  "available": true,
+  "featured": true,
+  "image": "/img/products/miod-lipowy.jpg",
+  "short": "Król polskich miodów. Intensywny kwiatowy aromat lipy, wyraźna goryczka, złocista barwa. Niezastąpiony przy przeziębieniach.",
+  "description": "Miód lipowy to jeden z najbardziej cenionych i rozpoznawalnych polskich miodów. Pozyskujemy go w czerwcu i lipcu, podczas krótkiego, intensywnego kwitnienia lip rosnących w pobliżu pasieki i wzdłuż okolicznych dróg. To czas, kiedy okolicę wypełnia odurzający zapach lipowego kwiatu.\n\nO barwie złocistej do bursztynowej, z charakterystycznym intensywnym aromatem i wyraźną, przyjemną goryczką w posmaku. Ceniony w tradycyjnej medycynie ludowej jako wsparcie przy przeziębieniach, katarze i problemach ze snem. Doskonały z herbatą miętową lub rumiankiem.",
+  "properties": ["Właściwości napotne", "Tradycja lecznicza", "Intensywny aromat"],
+  "origin": "Bory Tucholskie",
+  "harvest_year": 2025
+}

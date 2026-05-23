@@ -1,0 +1,14 @@
+{
+  "slug": "swiece-woskowe",
+  "name": "Świece z wosku pszczelego",
+  "category": "produkty-woskowe",
+  "price": "18 zł / szt.",
+  "available": true,
+  "featured": false,
+  "image": "/img/products/swiece-woskowe.jpg",
+  "short": "Ręcznie wylewane ze 100% wosku pszczelego. Palą się długo, czysto i wonią naturalnym miodem. Piękny prezent lub ozdoba.",
+  "description": "Wosk pszczeli to naturalny produkt uboczny hodowli pszczół — pszczelarze pozyskują go przy okazji podbierania miodu. W naszej pasiece nie wyrzucamy ani grama wosku. Topimy go, czyścimy i wylewamy ręcznie do form — tworząc świece, które są zupełnie inne od fabrycznych parafinowych odpowiedników.\n\nWoskowe świece palą się wolno i równomiernie, wydzielając delikatny, naturalny zapach miodu i propolisu. Ogień jest spokojny, bez dymienia i kopcenia. Idealny prezent dla tych, którzy doceniają rękodzieło — i dla siebie, kiedy chce się stworzyć w domu ciepłą, naturalną atmosferę.",
+  "properties": ["100% wosk pszczeli", "Ręcznie wylewane", "Naturalny aromat"],
+  "origin": "Pasieka — własny wosk",
+  "harvest_year": 2025
+}

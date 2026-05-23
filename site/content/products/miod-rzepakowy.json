@@ -1,0 +1,14 @@
+{
+  "slug": "miod-rzepakowy",
+  "name": "Miód rzepakowy",
+  "category": "miody-odmianowe",
+  "price": "25 zł / 500 g",
+  "available": true,
+  "featured": false,
+  "image": "/img/products/miod-rzepakowy.jpg",
+  "short": "Kremowy, jasny miód o łagodnym smaku. Jeden z najpopularniejszych na polskich stołach — doceniany za delikatność i właściwości zdrowotne.",
+  "description": "Miód rzepakowy pozyskujemy wczesną wiosną, kiedy okoliczne pola pokrywają się żółtym kobiercem kwitnącego rzepaku. To jeden z pierwszych zbiorów sezonu — pszczoły pracują intensywnie, zanim nadejdą letnie upały.\n\nJasno kremowy, o łagodnym, lekko maślanym smaku i subtelnym kwiatowym aromacie. Bardzo szybko krystalizuje — w ciągu kilku tygodni osiąga gęstą, kremową konsystencję, która sprawia, że łatwo go smarować na chleb. Ceniony przez alergików jako jeden z łagodniejszych miodów, a przez sportowców jako szybkie źródło energii.",
+  "properties": ["Łagodny smak", "Delikatny aromat", "Szybka krystalizacja"],
+  "origin": "Bory Tucholskie",
+  "harvest_year": 2025
+}
